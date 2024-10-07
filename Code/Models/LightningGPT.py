@@ -58,3 +58,19 @@ class GPT(nanoGPT, L.LightningModule):
 
     def test_step(self, batch, batch_idx):
         return self._teacher_force(batch, split="test")
+
+    def forward(
+        self,
+        idx: torch.LongTensor,
+        targets: torch.LongTensor = None,
+        features: dict[str, torch.Tensor] = None,
+        return_last_hidden_state: bool = False,
+        reduction: str = "mean"
+    ):
+        return super().forward(
+            idx,
+            targets=targets,
+            features=features,
+            return_last_hidden_state=return_last_hidden_state,
+            reduction=reduction,
+        )

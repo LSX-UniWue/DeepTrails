@@ -187,6 +187,7 @@ class GPT(nn.Module):
         targets: torch.LongTensor = None,
         features: dict[str, torch.Tensor] = None,
         return_last_hidden_state: bool = False,
+        reduction: str = "mean"
     ):
         device = idx.device
         b, t = idx.size()
@@ -272,7 +273,8 @@ class GPT(nn.Module):
         if targets is not None:
             # if we are given some desired targets also calculate the loss
             logits = self.lm_head(x)
-            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1), ignore_index=-1)
+            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1), ignore_index=-1,
+                                   reduction=reduction)
         else:
             # inference-time mini-optimization: only forward the lm_head on the very last position
             logits = self.lm_head(x[:, [-1], :])  # note: using list [-1] to preserve the time dim
