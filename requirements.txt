@@ -4,12 +4,12 @@ lightning
 loguru
 matplotlib
 networkx
-numpy
+numpy<2
 pydantic<2
 pytrails
 scipy
 seaborn
-sklearn
+scikit-learn
 torch
 torchmetrics
 transformers

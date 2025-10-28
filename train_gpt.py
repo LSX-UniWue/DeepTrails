@@ -156,12 +156,12 @@ def create_dataset(argv: str,
     if "subtrails" in argv:
         args['categories'] = subtrails_categories
         args['walks_per_category'] = subtrails_walks_per_category  # for this type of walk, the respective cat will always be set to 1  
-        dataset_path = Path("data", save_path, "dataset-subtrails.jsonl")
+        dataset_path = Path("/Users/lisa/DeepTrails/", save_path, "dataset-subtrails.jsonl")
     elif "mixedtrail" in argv:
         args['mixture'] = mixedtrails_mixture
-        dataset_path = Path("data", save_path, "dataset-mixedtrail.jsonl")
+        dataset_path = Path("/Users/lisa/DeepTrails/", save_path, "dataset-mixedtrail.jsonl")
     else:
-        dataset_path = Path("data", save_path, "dataset.jsonl")
+        dataset_path = Path("/Users/lisa/DeepTrails/", save_path, "dataset.jsonl")
     dataset = SyntheticDataset(args=args)
     dataset.to_file(dataset_path)
     print("Dataset saved")
@@ -203,16 +203,16 @@ if __name__ == "__main__":
         dataset_to_train = f"data-{ARGV}"
         walk_length = 20
         create_dataset_only = False
-        save_path = Path("all-data")
+        save_path = Path("/Users/lisa/DeepTrails/all-data")
         print(f"Training on {dataset_to_train}")
 
     if create_dataset_only:
         create_dataset(
             argv=ARGV,
             save_path=save_path,
-            size=100,
-            connectivity=10,
-            amount_walker=1000,
+            size=10,
+            connectivity=5,
+            amount_walker=100,
             walk_length=walk_length,
             mixedtrails_mixture={"even": 0.33, "odd": 0.33, "first-even": 0.34},
             subtrails_categories=["cat1", "cat2", "cat3", "cat4", "cat5", "cat6"],

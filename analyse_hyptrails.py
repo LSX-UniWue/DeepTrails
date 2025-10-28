@@ -91,9 +91,9 @@ if __name__ == "__main__":
     Eval(
         args={
             "k_factors": [0, 1, 3, 5, 10, 100, 1000],
-            "save_path": "all-data",
+            "save_path": "/Users/lisa/DeepTrails/all-data",
             "name": "hyptrails",
-            "create_evidences": False,
+            "create_evidences": True,
             "create_plot": True,
             "hypothesis_to_plot": ["hyp-two-even-two-odd", "hyp-even", "hyp-odd", "hyp-rand", "hyp-tele"],
             "verbose": 1,
